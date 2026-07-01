@@ -1,44 +1,59 @@
-// Tipos para la aplicación
+export type SectorType =
+  | 'nexor'
+  | 'dentist'
+  | 'restaurant'
+  | 'gym'
+  | 'lawyer'
+  | 'realestate'
+  | 'barber'
+  | 'hotel'
+  | 'car'
+  | 'ecommerce'
+  | 'academy'
 
-export interface PricingPlan {
-  id: 'base' | 'intermediate' | 'premium'
-  name: string
-  price: number
-  description: string
-  features: string[]
-  cta: string
-  highlighted?: boolean
-  whatsappMessage: string
+export interface ThemeColors {
+  primary: string      // Dark primary background
+  secondary: string    // Slightly lighter card background
+  accent: string       // Neon highlight color
+  accentMuted: string  // Accompanying translucent highlight
+  text: string         // Body text color
+  gradient: string     // Subtle CSS gradient string
 }
 
-export interface Portfolio {
-  id: string
+export interface SectorService {
   title: string
   description: string
-  image: string
-  category: string
-  link?: string
+  iconName: string // Lucide icon identifier
 }
 
-export interface Testimonial {
-  id: string
+export interface SectorTestimonial {
   name: string
+  role: string
   company: string
-  avatar: string
   quote: string
   rating: number
+  avatarInitials: string
 }
 
-export interface FAQ {
-  id: string
+export interface SectorFAQ {
   question: string
   answer: string
 }
 
-export interface LeadForm {
+export interface SectorConfig {
+  id: SectorType
   name: string
-  email: string
-  company: string
-  message: string
-  selectedPlan: 'base' | 'intermediate' | 'premium'
+  emoji: string
+  title: string
+  subtitle: string
+  description: string
+  colors: ThemeColors
+  ctaText: string
+  whatsappMessage: string
+  servicesTitle: string
+  services: SectorService[]
+  testimonials: SectorTestimonial[]
+  faqs: SectorFAQ[]
+  pricingTitle?: string
+  pricingDescription?: string
 }

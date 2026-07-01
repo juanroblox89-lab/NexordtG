@@ -1,71 +1,149 @@
 import { motion } from 'motion/react'
-import PortfolioCard from './PortfolioCard'
-import { portfolioItems } from '../lib/data'
+import { ArrowRight, Sparkles, Star } from 'lucide-react'
+import { SectorConfig } from '../lib/types'
 
-export default function PortfolioSection() {
+interface PortfolioSectionProps {
+  activeSector: SectorConfig
+}
+
+export default function PortfolioSection({ activeSector }: PortfolioSectionProps) {
+  
+  // Custom portfolio showcase showcasing the diversity of our web engineering
+  const portfolioCases = [
+    {
+      title: 'Odontología Estética Ruiz',
+      category: 'Clínica Dental',
+      metric: 'Conversión: 14.2%',
+      color: '#00f5d4',
+      badge: '🦷'
+    },
+    {
+      title: 'Restaurante Criterión',
+      category: 'Alta Cocina',
+      metric: 'Reservas +120%',
+      color: '#ff9f1c',
+      badge: '🍕'
+    },
+    {
+      title: 'Iron Gym Medellín',
+      category: 'Gimnasio & Fitness',
+      metric: 'Leads x4 en 30 días',
+      color: '#ccff00',
+      badge: '🏋️'
+    },
+    {
+      title: 'Estrategia Jurídica S.A.',
+      category: 'Asesoría Legal',
+      metric: 'Cero rebote móvil',
+      color: '#dfb76c',
+      badge: '⚖️'
+    }
+  ]
+
   const handleContact = () => {
-    window.open(
-      'https://wa.me/573002831004?text=%C2%A1Hola!%20Quiero%20conocer%20m%C3%A1s%20ejemplos%20de%20landing%20pages%20en%20los%20que%20han%20trabajado.',
-      '_blank'
-    )
+    const textMessage = `Hola NexorDT, quiero conocer más proyectos y ver ejemplos reales.`
+    window.open(`https://wa.me/573002831004?text=${encodeURIComponent(textMessage)}`, '_blank')
   }
 
   return (
     <section
       id="portfolio"
-      className="py-20 px-4 bg-secondary"
+      className="py-24 px-4 transition-colors duration-700 relative overflow-hidden"
+      style={{ backgroundColor: activeSector.colors.primary }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto relative z-10">
+        
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-neutral-light mb-4">
-            Nuestro <span className="text-accent">Portafolio</span>
-          </h2>
-          <p className="text-neutral-light/70 max-w-2xl mx-auto text-lg">
-            Proyectos reales de diferentes industrias. Todos ellos generaron 
-            resultados tangibles para nuestros clientes.
-          </p>
-        </motion.div>
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4"
+            style={{ 
+              backgroundColor: `${activeSector.colors.accent}15`, 
+              color: activeSector.colors.accent 
+            }}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Casos Reales con Datos Reales</span>
+          </motion.div>
 
-        {/* Portfolio Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {portfolioItems.map((item, index) => (
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold font-display tracking-tight text-white mb-4"
+          >
+            Nuestros Casos de <span style={{ color: activeSector.colors.accent }}>Alto Impacto</span>
+          </motion.h2>
+          
+          <p className="text-white/60 max-w-xl mx-auto text-sm md:text-base">
+            Diseñamos experiencias digitales memorables que no solo lucen estelares, sino que duplican las ventas reales de nuestros clientes.
+          </p>
+        </div>
+
+        {/* Portfolio Showcase Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {portfolioCases.map((item, index) => (
             <motion.div
-              key={item.id}
+              key={item.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.05 }}
+              transition={{ delay: index * 0.05 }}
+              className="group p-6 rounded-2xl border bg-white/[0.01] hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between h-56 relative overflow-hidden"
+              style={{ 
+                borderColor: 'rgba(255, 255, 255, 0.05)',
+              }}
             >
-              <PortfolioCard item={item} />
+              {/* Subtle hover color trace */}
+              <div 
+                className="absolute -right-10 -bottom-10 w-24 h-24 rounded-full opacity-0 group-hover:opacity-10 transition-opacity duration-300 blur-xl"
+                style={{ backgroundColor: item.color }}
+              />
+
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-2xl">{item.badge}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/50">
+                    {item.category}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold font-display text-white group-hover:text-cyan-400 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-white/50 mt-1 font-semibold" style={{ color: item.color }}>
+                    {item.metric}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/5 text-[10px] text-white/40 font-semibold uppercase tracking-wider flex items-center justify-between">
+                <span>Ingeniería Nexor</span>
+                <Star className="w-3.5 h-3.5 fill-current" style={{ color: item.color }} />
+              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* CTA */}
+        {/* Bottom Callout */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
           className="text-center mt-12"
         >
-          <p className="text-neutral-light/70 mb-4">
-            ¿Tu proyecto será el siguiente? 🚀
-          </p>
           <button
             onClick={handleContact}
-            className="bg-accent text-primary font-bold px-8 py-3 rounded-lg hover:bg-opacity-90 transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold transition-all border border-white/10 text-white hover:bg-white/5"
           >
-            Ver Más Proyectos
+            <span>Ver Más Proyectos en WhatsApp</span>
+            <ArrowRight className="w-4 h-4" style={{ color: activeSector.colors.accent }} />
           </button>
         </motion.div>
+
       </div>
     </section>
   )
